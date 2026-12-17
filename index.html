@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fran Fernández Pino · Líder de proyectos y producto con IA</title>
+<meta name="description" content="Llevo productos digitales de la idea a la entrega: más rápido, automatizado con IA y validado en cada paso.">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:title" content="Fran Fernández Pino · Líder de proyectos y producto con IA">
+<meta property="og:description" content="De la idea a la entrega: más rápido, automatizado con IA y validado en cada paso.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="foto-perfil.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b0b0d'/><text x='50' y='66' font-size='46' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23c6f432'>FF</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!-- Datos para buscadores (invisibles) -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Fran Fernández Pino","jobTitle":"Líder de proyectos y producto con IA",
+ "worksFor":{"@type":"Organization","name":"Cloud District"},
+ "address":{"@type":"PostalAddress","addressLocality":"Córdoba","addressCountry":"ES"},
+ "sameAs":["https://www.linkedin.com/in/franciscofernandezpino/"],
+ "knowsAbout":["Gestión de producto","Liderazgo de equipos","Relación con cliente","Inteligencia artificial","Automatización de procesos"]}
+</script>
+<style>
+@property --tint{syntax:'<color>';inherits:true;initial-value:#c6f432}
+:root{
+  --bg:#0b0b0d; --card:#151518; --card2:#1b1b1f; --line:rgba(255,255,255,.08);
+  --txt:#fafafa; --txt2:#c4c4cc; --mute:#8b8b95;
+  --lime:#c6f432; --lime2:#e5ff8a; --indigo:#818cf8; --pink:#f472b6; --cyan:#67e8f9;
+  --fb:Inter,system-ui,sans-serif; --fm:"JetBrains Mono",monospace;
+  --r:28px; --ease:cubic-bezier(.2,.7,.2,1);
+  transition:--tint 1.2s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden}
+h1,h2,h3{line-height:1.05;letter-spacing:-.04em;font-weight:800}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,92vw);margin:auto}
+section{padding:100px 0;position:relative}
+@media (max-width:700px){section{padding:72px 0}}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+html[data-lang=es] [lang=en], html[data-lang=en] [lang=es]{display:none!important}
+::selection{background:var(--lime);color:#0b0b0d}
+
+/* grano + halo + tinte de sección */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.035;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.tint{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 50% 0%,color-mix(in srgb,var(--tint) 11%,transparent),transparent 70%),radial-gradient(60% 50% at 50% 110%,color-mix(in srgb,var(--tint) 7%,transparent),transparent 70%)}
+.glow{position:fixed;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(198,244,50,.07),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
+@media (pointer:coarse){.glow{display:none}}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--lime);transform-origin:left;transform:scaleX(0);z-index:95}
+
+/* ===================== INTRO ===================== */
+#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:transform .9s var(--ease)}
+#loader.done{transform:translateY(-100%)}
+#loader .mono-l{font:900 clamp(80px,16vw,180px)/1 var(--fb);letter-spacing:-.06em;color:var(--lime);perspective:600px;display:flex}
+#loader .mono-l span{display:inline-block;animation:flipIn .7s var(--ease) both}
+#loader .mono-l span:nth-child(2){animation-delay:.12s}
+@keyframes flipIn{from{transform:rotateX(-90deg) translateY(40%);opacity:0}}
+#loader .meta{position:absolute;bottom:8vh;left:50%;transform:translateX(-50%);width:min(420px,80vw);font:13px var(--fm);color:var(--mute);display:flex;justify-content:space-between}
+#loader .track{position:absolute;bottom:calc(8vh - 14px);left:50%;transform:translateX(-50%);width:min(420px,80vw);height:2px;background:var(--line)}
+#loader .track i{display:block;height:100%;width:0;background:var(--lime)}
+
+/* ===================== NAV (se esconde al bajar, vuelve al subir) ===================== */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;align-items:center;
+  padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(11,11,13,.72);backdrop-filter:blur(14px);max-width:96vw;transition:transform .45s var(--ease)}
+nav.hide{transform:translate(-50%,-160%)}
+nav a,nav button{font:500 14px var(--fb);color:var(--mute);padding:8px 13px;border-radius:999px;transition:.2s;background:none;border:0;cursor:pointer;white-space:nowrap}
+nav a:hover,nav button:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+nav a[aria-current=true]{color:#0b0b0d;background:var(--lime)}
+nav .lang{color:var(--txt);border:1px solid var(--line);font-family:var(--fm)}
+@media (max-width:820px){nav .hide-md{display:none}}
+@media (max-width:820px){nav a,nav button{min-height:44px;display:inline-flex;align-items:center}nav .lang{min-width:44px;justify-content:center}}
+@media (max-width:420px){nav a,nav button{padding:0 10px;font-size:13px}}
+
+/* ===================== HERO ===================== */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:120px 0 80px;overflow:hidden;isolation:isolate}
+#shader,.hero-bg{position:absolute;inset:0;z-index:-3}
+.hero-bg{background:radial-gradient(50% 50% at 75% 40%,rgba(129,140,248,.18),transparent 70%),radial-gradient(45% 45% at 20% 70%,rgba(198,244,50,.12),transparent 70%),var(--bg)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(11,11,13,.25),rgba(11,11,13,.45) 60%,var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--fm);color:var(--lime);padding:6px 14px;border:1px solid rgba(198,244,50,.3);border-radius:999px;background:rgba(198,244,50,.06);margin-bottom:24px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(44px,7.2vw,100px);font-weight:900;letter-spacing:-.055em;perspective:800px}
+.hero h1 .l2{color:var(--lime);display:block}
+.word{display:inline-block;white-space:nowrap}
+.char{display:inline-block;transform-origin:50% 100%}
+.js .hero .char{opacity:0;transform:translateY(60%) rotateX(-90deg)}
+.ready .hero .char{opacity:1;transform:none;transition:transform .9s var(--ease),opacity .6s;transition-delay:calc(var(--i)*28ms)}
+.js .hero .fade{opacity:0;transform:translateY(24px)}
+.ready .hero .fade{opacity:1;transform:none;transition:1s var(--ease);transition-delay:calc(.45s + var(--d,0s))}
+.role{font:500 clamp(17px,2.2vw,22px) var(--fm);margin:20px 0 10px;min-height:1.5em}
+.role .caret{display:inline-block;width:2px;height:1em;background:var(--lime);vertical-align:-3px;margin-left:3px;animation:pulse 1s steps(1) infinite}
+.lead{color:var(--txt2);max-width:520px;font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.lead strong{color:var(--txt)}
+/* subrayado lima que se dibuja bajo las palabras clave */
+.ul{background:linear-gradient(var(--lime),var(--lime)) 0 100%/0% 3px no-repeat;transition:background-size .9s var(--ease) 1.3s;padding-bottom:2px}
+.ul + .ul,.ul.u2{transition-delay:1.7s}
+.ready .ul{background-size:100% 3px}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:700;border:1px solid var(--line);cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .25s var(--ease);will-change:transform;position:relative;overflow:hidden}
+.btn.primary{background:var(--lime);color:#0b0b0d;border:0;box-shadow:0 12px 40px -14px var(--lime)}
+.btn.primary:hover{background:var(--lime2)}
+.btn.ghost{background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn svg{width:18px;height:18px}
+/* destello periódico en los botones de contacto */
+.shine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-130%);animation:shine 6s ease-in-out 2.5s infinite}
+@keyframes shine{0%,82%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+.scene{position:relative;width:min(460px,100%);aspect-ratio:1;margin-left:auto;perspective:1100px}
+.scene-inner{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease)}
+.photo{position:absolute;inset:12% 14%;border-radius:36px;overflow:hidden;transform:translateZ(0);box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,rgba(198,244,50,.12) 52%,transparent 65%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+.photo-ring{position:absolute;inset:8% 10%;border-radius:44px;border:1px solid rgba(198,244,50,.35);transform:translateZ(-60px)}
+.fl{position:absolute;padding:16px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(129,140,248,.28),rgba(244,114,182,.12));backdrop-filter:blur(12px);
+  font:900 clamp(22px,2.6vw,34px)/1 var(--fb);letter-spacing:-.03em;color:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.85);animation:float 7s ease-in-out infinite;white-space:nowrap}
+.fl small{display:block;font:500 12px var(--fb);color:#d4d8ff;letter-spacing:0;margin-top:6px}
+.fl.f1{top:4%;right:-4%;transform:translateZ(90px)}
+.fl.f2{bottom:10%;right:-8%;transform:translateZ(140px);animation-delay:-2.3s;background:linear-gradient(135deg,rgba(198,244,50,.95),rgba(229,255,138,.85));color:#0b0b0d;border-color:transparent}
+.fl.f2 small{color:#2a3a0a}
+.fl.f3{bottom:20%;left:-8%;transform:translateZ(110px);animation-delay:-4.6s}
+@keyframes float{50%{translate:0 -16px}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:12px var(--fm);color:var(--mute);letter-spacing:.2em;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint::after{content:"";width:1px;height:38px;background:linear-gradient(var(--lime),transparent)}
+@media (max-width:1300px){.fl.f1{right:0}.fl.f2{right:-2%}.fl.f3{left:4%}}
+@media (max-width:1100px) and (min-width:901px){.fl.f2{right:3%}}
+@media (max-width:900px){
+  .hero{padding:96px 0 56px}
+  .hero-grid{grid-template-columns:1fr;text-align:center;gap:28px}
+  .lead{margin:auto}.cta{justify-content:center}
+  .scene{margin:0 auto;width:min(250px,62vw);order:-1}
+  .fl{padding:12px 14px;font-size:22px;border-radius:16px}
+  .fl small{font-size:11px}
+  .fl.f1{right:-4%}.fl.f2{right:-6%;bottom:4%}.fl.f3{left:-6%}
+  .fl{transform:none!important} /* sin profundidad 3D: no se agrandan fuera de la pantalla */
+}
+/* móvil en horizontal: portada en dos columnas para que se vea el nombre */
+@media (max-height:520px) and (orientation:landscape){
+  .hero{padding:76px 0 32px;min-height:auto}
+  .hero-grid{grid-template-columns:1.4fr 1fr;text-align:left;gap:24px}
+  .scene{order:0;width:min(230px,34vw);margin:0 0 0 auto}
+  .lead{margin:0}.cta{justify-content:flex-start;margin-top:20px}
+  .hero h1{font-size:clamp(34px,6vw,54px)}
+  .badge{margin-bottom:12px}
+}
+@media (max-width:900px),(max-height:700px){.scroll-hint{display:none}}
+@media (max-height:700px) and (min-width:901px){.hero{min-height:auto}}
+
+/* ===================== MANIFIESTO ===================== */
+.manifesto{padding:120px 0}
+.mani{font:800 clamp(30px,5.2vw,68px)/1.12 var(--fb);letter-spacing:-.045em;max-width:1050px}
+.mani .w{color:rgba(255,255,255,.13);transition:color .35s}
+.mani .w.lit{color:var(--txt)}
+.mani .w.k.lit{color:var(--lime)}
+@media (max-width:700px){.manifesto{padding:70px 0}}
+
+/* ===================== CABECERAS ===================== */
+.kicker{font:600 13px var(--fm);color:var(--lime);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker .kn{color:#0b0b0d;background:var(--lime);border-radius:6px;padding:1px 7px;letter-spacing:0}
+h2{font-size:clamp(34px,5.5vw,64px);margin-bottom:40px}
+.sub{color:var(--mute);max-width:600px;font-size:18px;margin:-24px 0 40px}
+@media (max-width:600px){h2{margin-bottom:28px}.sub{font-size:16px;margin:-14px 0 28px}}
+/* titulares que suben palabra a palabra */
+.hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.hw > span{display:inline-block;transform:translateY(110%);transition:transform .85s var(--ease);transition-delay:calc(var(--i)*70ms + .1s)}
+.in .hw > span,.in.hw > span,h2.in .hw > span{transform:none}
+
+/* ===================== TARJETAS ===================== */
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:30px;overflow:hidden}
+@media (max-width:600px){.card{padding:24px;border-radius:22px}}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(198,244,50,.75),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.holo::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;mix-blend-mode:color-dodge;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 40%),
+  linear-gradient(115deg,transparent 30%,rgba(129,140,248,.22) 42%,rgba(103,232,249,.2) 48%,rgba(198,244,50,.2) 54%,rgba(244,114,182,.2) 60%,transparent 70%);background-size:100% 100%,250% 250%;background-position:center,var(--hx,50%) var(--hy,50%)}
+.holo:hover::after{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13px var(--fb);padding:6px 12px;border-radius:8px;background:rgba(198,244,50,.07);color:#d9f99d;border:1px solid rgba(198,244,50,.18)}
+
+.reveal{opacity:0;transform:perspective(900px) translateY(50px) rotateX(16deg);transform-origin:50% 0;transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.tilt.in{transition:opacity .9s,transform .25s ease-out}
+h2.reveal{transform:none}
+
+/* ===================== 01 IMPACTO ===================== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{display:flex;flex-direction:column;gap:10px;min-height:200px;cursor:pointer}
+.stat .tag{font:12px var(--fm);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-bottom:auto;padding-bottom:18px}
+.stat b{font:900 clamp(52px,5.6vw,76px)/1 var(--fb);letter-spacing:-.05em;color:var(--lime);white-space:nowrap}
+.stat b small{font-size:.34em;font-weight:800;letter-spacing:-.02em;margin-left:.2em}
+.stat > span:not(.tag){color:var(--txt2);font-size:16px;font-weight:500}
+.s1{grid-column:span 2;grid-row:span 2;background:var(--lime);border-color:transparent}
+.s1 b{font-size:clamp(96px,13vw,180px);color:#0b0b0d}
+.s1 > span:not(.tag){color:#1a2e05;font-size:20px;font-weight:700;max-width:420px}
+.s1 .tag{color:#3f5410}
+.s2{grid-column:span 2;background:#fafafa;border-color:transparent}
+.s2 b{color:#0b0b0d}.s2 > span:not(.tag){color:#3f3f46}.s2 .tag{color:#71717a}
+.s5,.s6{grid-column:span 2}
+.ring{position:absolute;top:26px;right:26px;width:clamp(72px,8vw,108px);transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:rgba(11,11,13,.14);stroke-width:11}
+.ring .fg{stroke:#0b0b0d;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.8s var(--ease) .3s}
+.s1.in .ring .fg{stroke-dashoffset:20}
+/* odómetro: cada dígito es una columna 0-9 que rueda hasta su valor */
+.odo{display:inline-flex}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.odo .dg{display:inline-block;height:1em;overflow:hidden;position:relative}
+.odo .w0{visibility:hidden}
+/* la columna se centra sobre el dígito final, que da el ancho real */
+.odo .col{position:absolute;left:-.3em;right:-.3em;top:0;text-align:center;display:flex;flex-direction:column;transition:transform 1.8s var(--ease);transition-delay:calc(var(--k)*.12s + .2s)}
+.odo .col span{height:1em;line-height:1em}
+.in .odo .col{transform:translateY(calc(var(--d)*-1em))}
+/* contexto que gira hacia abajo al pasar o tocar */
+.ctx{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:inherit;background:#151518;color:var(--txt);font-size:17px;font-weight:600;line-height:1.4;
+  transform:perspective(800px) rotateX(-90deg);transform-origin:50% 0;opacity:0;transition:transform .55s var(--ease),opacity .35s;pointer-events:none}
+.ctx small{font:600 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+.s1 .ctx,.s2 .ctx{background:#0b0b0d}
+.stat.flip .ctx{transform:none;opacity:1}
+.hint{position:absolute;top:24px;right:22px;z-index:1;display:flex;align-items:center;height:30px;padding:0 7px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mute);font:600 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;transition:color .3s,border-color .3s,background .3s}
+.hint svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;transition:transform .6s var(--ease)}
+.hint em{font-style:normal;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s var(--ease),margin .45s var(--ease)}
+.stat:hover .hint,.stat:focus-visible .hint{color:var(--lime);border-color:rgba(198,244,50,.45);background:rgba(198,244,50,.06)}
+.stat:hover .hint em,.stat:focus-visible .hint em{max-width:110px;margin-left:9px}
+.stat:hover .hint svg,.stat:focus-visible .hint svg{transform:perspective(60px) rotateY(180deg)}
+.s1 .hint{right:auto;left:64px}
+.s1 .hint,.s2 .hint{color:rgba(11,11,13,.55);border-color:rgba(11,11,13,.18);background:rgba(11,11,13,.04)}
+.s1:hover .hint,.s2:hover .hint,.s1:focus-visible .hint,.s2:focus-visible .hint{color:#0b0b0d;border-color:rgba(11,11,13,.5);background:rgba(11,11,13,.07)}
+@media (hover:none){.hint em{max-width:110px;margin-left:9px}}
+.stat{container-type:inline-size}
+@container (max-width:200px){.hint em{display:none}} /* tarjeta estrecha: solo icono */
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.s1{grid-column:span 2;grid-row:auto;min-height:300px}.s2,.s5,.s6{grid-column:span 2}}
+@media (max-width:480px){.stats{grid-template-columns:1fr}.s1,.s2,.s5,.s6{grid-column:auto}.stat{min-height:170px}.s1{min-height:310px}.ring{width:58px;top:20px;right:20px}}
+
+/* ===================== ROTADORES ===================== */
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.05)}
+.bar i{display:block;height:100%;width:0;background:var(--lime)}
+.on > .bar i{animation:fill var(--dur,5s) linear forwards}
+@keyframes fill{to{width:100%}}
+.rot:not(.run) .bar i,.tab-hidden .bar i{animation-play-state:paused}
+@media (hover:hover){.rot:hover .bar i{animation-play-state:paused}}
+[role=tab]{cursor:pointer}
+[role=tablist]{position:relative}
+/* píldora que se desliza hasta la pestaña activa */
+.pill{position:absolute;left:0;top:0;z-index:2;pointer-events:none;border-radius:16px;border:1.5px solid var(--lime);box-shadow:0 0 0 4px rgba(198,244,50,.08),0 0 26px -6px var(--lime);transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease)}
+/* recorta lo que sobresale por los lados (tarjetas inclinadas antes de aparecer, paneles en espera) sin crear scroll lateral */
+main,.hero{overflow-x:clip}
+
+/* ===================== 02 CÓMO TRABAJO ===================== */
+.how{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px}
+.how-tabs{display:grid;gap:8px;align-content:start}
+.how-tab{position:relative;overflow:hidden;display:grid;grid-template-columns:44px 1fr;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 15px var(--fb);text-align:left;transition:.3s}
+.how-tab .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card2);font-size:20px;transition:.3s}
+.how-tab:hover{color:var(--txt)}
+.how-tab.on{color:var(--txt);background:var(--card2)}
+.how-tab.on .ico{background:var(--lime);transform:rotate(-8deg) scale(1.06)}
+.how-panels{display:grid}
+.how-panel{grid-area:1/1;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px;
+  opacity:0;transform:translateX(var(--x,60px)) scale(.97);transition:opacity .45s,transform .7s var(--ease)}
+.how-panel.on{opacity:1;transform:none}
+.how-panel .n{font:600 12px var(--fm);color:var(--mute);letter-spacing:.12em}
+.how-panel .big{font-size:58px;line-height:1}
+.how-panel.on .big{animation:pop .7s var(--ease)}
+@keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+.how-panel h3{font-size:clamp(30px,3.6vw,46px)}
+.how-panel p{color:var(--txt2);font-size:clamp(17px,1.5vw,19px);max-width:520px}
+.proof{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font:800 clamp(16px,1.6vw,19px) var(--fb);color:#0b0b0d;background:var(--lime);padding:10px 16px;border-radius:12px;box-shadow:0 14px 40px -16px var(--lime)}
+@media (max-width:800px){
+  .how{grid-template-columns:1fr}
+  .how-tabs{grid-template-columns:repeat(5,1fr);gap:6px}
+  .how-tab{grid-template-columns:1fr;justify-items:center;padding:10px 4px;border-radius:14px}
+  .how-tab .t{display:none}
+  .how-tab .ico{width:40px;height:40px}
+  .how-panel{justify-content:flex-start}
+  .how-panel .big{font-size:44px}
+  .pill{border-radius:14px}
+}
+
+/* ===================== 03 CASOS ===================== */
+.case-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.case-tab{position:relative;overflow:hidden;padding:14px 16px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--mute);text-align:left;display:grid;gap:2px;transition:.3s}
+.case-tab b{font:900 clamp(20px,2.4vw,28px)/1.1 var(--fb);letter-spacing:-.04em;white-space:nowrap}
+.case-tab .lb{font:600 11px var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.case-tab:hover,.case-tab.on{color:var(--txt)}
+.case-tab.on{background:var(--card2)}
+.case-stage{display:grid;perspective:1400px}
+.case{grid-area:1/1;padding:clamp(26px,4vw,46px);opacity:0;transform:translateX(var(--x,80px)) rotateY(var(--ry,-12deg));transition:opacity .45s,transform .8s var(--ease)}
+.case.on{opacity:1;transform:none}
+.case h3{font-size:clamp(26px,3.2vw,40px);margin-bottom:28px}
+.story{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;gap:10px}
+.tile{padding:20px 22px;border-radius:18px;background:var(--card2);border:1px solid var(--line);opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s var(--ease)}
+.case.on .tile{opacity:1;transform:none;transition-delay:calc(.15s + var(--k)*.2s)}
+.tile small{display:block;font:600 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.tile p{font-size:clamp(16px,1.5vw,18px);font-weight:600;line-height:1.35}
+.tile.res{background:var(--lime);border-color:transparent;box-shadow:0 20px 50px -20px var(--lime)}
+.tile.res small{color:#3f5410}
+.tile.res p{color:#0b0b0d;font-weight:800}
+.arrow{align-self:center;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);position:relative}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:8px solid var(--lime);border-right:0}
+.case.on .arrow{transform:scaleX(1);transition-delay:calc(.3s + var(--k)*.2s)}
+.mid-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;padding:22px 26px;border-radius:20px;border:1px dashed rgba(198,244,50,.35);background:rgba(198,244,50,.04)}
+.mid-cta p{font:800 clamp(20px,2.4vw,28px) var(--fb);letter-spacing:-.03em}
+@media (max-width:760px){
+  .story{grid-template-columns:1fr;gap:8px}
+  .arrow{width:2px;height:20px;justify-self:start;margin-left:26px;transform:scaleY(0);transform-origin:top}
+  .case.on .arrow{transform:scaleY(1)}
+  .arrow::after{right:auto;left:-5px;top:auto;bottom:-6px;border:6px solid transparent;border-top:8px solid var(--lime);border-bottom:0}
+  .mid-cta{justify-content:center;text-align:center}
+}
+@media (max-width:400px){.case-tab{padding-inline:2px!important}.fl{font-size:18px;padding:9px 11px}.fl.f3{bottom:auto;top:38%}}
+@media (max-width:480px){.case-tab{padding:12px 8px 14px;justify-items:center;text-align:center}.case-tab b{font-size:22px}.case-tab .lb{font-size:11px;letter-spacing:0}}
+
+/* ===================== 04 TRAYECTORIA ===================== */
+.journey{position:relative;display:grid;gap:18px;padding-left:64px}
+.journey::before,.journey::after{content:"";position:absolute;left:23px;top:30px;bottom:60px;width:2px;background:var(--line)}
+.journey::after{background:linear-gradient(var(--lime),var(--indigo));transform-origin:top;transform:scaleY(var(--p,0))}
+/* chispa en el frente de la línea */
+.spark{position:absolute;left:24px;top:calc(30px + (100% - 90px) * var(--p,0));width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--lime),0 0 30px 8px rgba(198,244,50,.45);z-index:1;opacity:var(--sp,0);transition:opacity .3s}
+.stop{position:relative}
+.stop .node{position:absolute;left:-64px;top:24px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--bg);border:2px solid #3f3f46;z-index:2;transition:border-color .4s,box-shadow .4s,transform .4s var(--ease)}
+.stop .node.lit{border-color:var(--indigo);box-shadow:0 0 22px rgba(129,140,248,.45);transform:scale(1.08)}
+.stop.now .node.lit{border-color:var(--lime);box-shadow:0 0 0 6px rgba(198,244,50,.1),0 0 28px rgba(198,244,50,.5)}
+.promo{font:600 13px var(--fm);color:var(--lime)}
+.role-card .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.role-card h3{font-size:clamp(22px,2.6vw,28px)}
+.now-tag{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--fm);color:#0b0b0d;background:var(--lime);padding:4px 12px;border-radius:999px}
+.now-tag i{width:7px;height:7px;border-radius:50%;background:#0b0b0d;animation:pulse 1.6s infinite}
+.org{color:var(--mute);margin-bottom:18px;font-size:14px}
+.wins{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wins li{display:grid;grid-template-columns:26px 1fr;gap:8px;color:var(--txt2);font-size:15px;padding:14px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.wins li strong{color:var(--txt)}
+@media (max-width:760px){.wins{grid-template-columns:1fr}}
+@media (max-width:600px){.journey{padding-left:44px}.journey::before,.journey::after{left:15px}.spark{left:16px}.stop .node{left:-44px;width:32px;height:32px;font-size:14px;top:26px}}
+
+/* ===================== 05 PUBLICACIONES ===================== */
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.post{display:flex;flex-direction:column;gap:14px;padding:18px}
+.post .thumb{aspect-ratio:16/7;border-radius:16px;display:grid;place-items:center;text-align:center;padding:20px;font:900 clamp(20px,2.4vw,28px)/1.1 var(--fb);letter-spacing:-.03em;color:#fff;border:1px solid var(--line);
+  background:radial-gradient(circle at 25% 30%,rgba(129,140,248,.55),transparent 60%),radial-gradient(circle at 80% 80%,rgba(198,244,50,.35),transparent 60%),#101014}
+.post:nth-child(2) .thumb{background:radial-gradient(circle at 75% 25%,rgba(244,114,182,.45),transparent 60%),radial-gradient(circle at 20% 80%,rgba(103,232,249,.35),transparent 60%),#101014}
+.post .thumb em{font-style:normal;color:var(--lime)}
+.post .meta{display:flex;justify-content:space-between;font:13px var(--fm);color:var(--mute);padding:0 6px}
+.post .more{color:var(--lime);font-weight:600}
+@media (max-width:760px){.posts{grid-template-columns:1fr}}
+.marquee{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);border-block:1px solid var(--line);padding:22px 0}
+.marquee div{display:flex;gap:48px;width:max-content;animation:scroll 40s linear infinite;font:900 clamp(26px,4vw,40px) var(--fb);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)}
+.marquee span:nth-child(4n+1){color:var(--lime);-webkit-text-stroke:0}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ===================== CONTACTO ===================== */
+.contact{padding:110px 0 130px}
+.contact .box{background:var(--lime);color:#0b0b0d;border-radius:40px;padding:clamp(40px,7vw,90px) clamp(24px,6vw,80px);text-align:center;position:relative;overflow:hidden;isolation:isolate}
+.contact .box::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.35),transparent 30%);animation:spin 10s linear infinite;opacity:.4;z-index:-2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.contact .box > *{position:relative}
+.contact .box > .box-shader{position:absolute;inset:0;z-index:-1;opacity:.9}
+.contact h2{font-size:clamp(44px,8vw,104px);font-weight:900;margin-bottom:16px}
+.contact .sub{color:#2a3a0a;margin:0 auto 34px;font-size:clamp(17px,1.6vw,20px)}
+.contact .cta{justify-content:center;margin-top:0}
+.contact .btn.primary{background:#0b0b0d;color:var(--lime);box-shadow:0 14px 40px -12px rgba(0,0,0,.6)}
+.contact .btn.primary.shine::after{background:linear-gradient(115deg,transparent 30%,rgba(198,244,50,.45) 50%,transparent 70%)}
+.contact .btn.ghost{border-color:rgba(11,11,13,.3);background:transparent;color:#0b0b0d}
+.contact .btn.ghost:hover{background:#0b0b0d;color:var(--lime)}
+.mail{font:600 clamp(13px,2.2vw,20px) var(--fm);display:inline-block;margin-top:28px;color:#1a2e05;background:none;border:0;border-bottom:1px dashed rgba(11,11,13,.4);cursor:pointer;word-break:break-all}
+@media (max-width:600px){.contact .box{border-radius:28px}.contact{padding:72px 0 90px}}
+footer{text-align:center;padding:10px 0 40px;color:var(--mute);font:13px var(--fm)}
+
+.mcta{position:fixed;left:50%;bottom:16px;z-index:60;transform:translate(-50%,140%);display:none;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;background:var(--lime);color:#0b0b0d;font-weight:800;overflow:hidden;box-shadow:0 16px 40px -10px rgba(0,0,0,.8),0 0 30px -8px var(--lime);transition:transform .45s var(--ease)}
+.mcta.show{transform:translate(-50%,0)}
+@media (max-width:700px){.mcta{display:inline-flex}footer{padding-bottom:96px}}
+.toast{position:fixed;left:50%;top:84px;z-index:120;transform:translate(-50%,-20px);opacity:0;pointer-events:none;padding:10px 18px;border-radius:12px;background:#fafafa;color:#0b0b0d;font:600 14px var(--fb);box-shadow:0 20px 40px -12px rgba(0,0,0,.7);transition:.35s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* confeti lima */
+.confetti{position:fixed;z-index:130;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:burst 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+/* fundido al cambiar de idioma */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* ===================== MOVIMIENTO REDUCIDO ===================== */
+@media (prefers-reduced-motion:reduce){
+  .fl,.photo::after,.marquee div,.contact .box::before,.badge i,.role .caret,.now-tag i,.how-panel.on .big,.shine::after{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .js .hero .char,.js .hero .fade{opacity:1;transform:none}
+  .bar i{animation:none!important}.on > .bar i{width:100%}
+  .how-panel,.case,.tile,.arrow,.ring .fg,.mani .w,.odo .col,.hw > span,.ul,.pill,.ctx,nav,:root{transition:none!important}
+  .hw > span{transform:none}.ul{background-size:100% 3px}
+  .case .tile{opacity:1;transform:none}.case .arrow{transform:none}
+  .spark,.confetti{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="loading">
+<script>
+document.documentElement.classList.add('js');
+// Red de seguridad: si algo falla, la intro nunca tapa la web más de 4 s
+setTimeout(() => { document.getElementById('loader')?.remove(); document.body.classList.remove('loading'); document.body.classList.add('ready'); }, 4000);
+</script>
+
+<div id="loader" aria-hidden="true">
+  <div class="mono-l"><span>F</span><span>F</span></div>
+  <div class="track"><i id="ldBar"></i></div>
+  <div class="meta"><span>Fran Fernández Pino</span><span id="ldNum">0%</span></div>
+</div>
+
+<div class="tint" aria-hidden="true"></div>
+<div id="progress"></div>
+<div class="glow" id="glow"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<nav aria-label="Principal">
+  <a href="#impacto"><span lang="es">Impacto</span><span lang="en">Impact</span></a>
+  <a href="#metodo" class="hide-md"><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></a>
+  <a href="#casos"><span lang="es">Casos</span><span lang="en">Cases</span></a>
+  <a href="#trayectoria" class="hide-md"><span lang="es">Trayectoria</span><span lang="en">Experience</span></a>
+  <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  <button class="lang" id="langBtn" aria-label="Cambiar idioma / Switch language">EN</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div id="shader" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge fade"><i></i><span lang="es">Liderando proyectos y producto con IA</span><span lang="en">Leading projects and product with AI</span></div>
+      <h1 aria-label="Fran Fernández Pino"><span class="l1" data-split>Fran</span><span class="l2" data-split>Fernández Pino</span></h1>
+      <div class="role fade" style="--d:.1s" aria-live="polite"><span id="typed"></span><span class="caret"></span></div>
+      <p class="lead fade" style="--d:.2s">
+        <span lang="es">Llevo productos digitales de la idea a la entrega: <strong class="ul">más rápido</strong>, automatizado con IA y <strong class="ul u2">validado en cada paso</strong>.</span>
+        <span lang="en">I take digital products from idea to delivery: <strong class="ul">faster</strong>, automated with AI and <strong class="ul u2">validated at every step</strong>.</span>
+      </p>
+      <div class="cta fade" style="--d:.3s">
+        <a class="btn primary magnetic shine" href="#contacto"><span lang="es">Hablemos</span><span lang="en">Let's talk</span> →</a>
+        <a class="btn ghost magnetic" href="https://www.linkedin.com/in/franciscofernandezpino/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="scene fade" style="--d:.15s" id="scene">
+      <div class="scene-inner">
+        <div class="photo-ring"></div>
+        <div class="photo"><img src="foto-perfil.jpg" alt="Fran Fernández Pino" width="640" height="640"></div>
+        <div class="fl f1" data-z="90" data-v=".18">+80%<small lang="es">del trabajo con IA</small><small lang="en">of work done with AI</small></div>
+        <div class="fl f2" data-z="140" data-v=".32">×14<small lang="es">controles de calidad</small><small lang="en">quality checks</small></div>
+        <div class="fl f3" data-z="110" data-v=".24">−90%<small lang="es">incidencias</small><small lang="en">issues</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<main>
+<!-- MANIFIESTO -->
+<section class="manifesto" id="manifiesto" aria-label="Manifiesto" data-tint="#c6f432">
+  <div class="wrap">
+    <p class="mani" data-mani><span lang="es">Entiendo el <em>negocio</em> del cliente, organizo al <em>equipo</em>, automatizo con <em>IA</em> y entrego producto <em>validado.</em> Rápido y sin sorpresas.</span><span lang="en">I understand the client's <em>business,</em> organise the <em>team,</em> automate with <em>AI</em> and deliver <em>validated</em> product. Fast, with no surprises.</span></p>
+  </div>
+</section>
+
+<!-- 01 IMPACTO -->
+<section id="impacto" data-tint="#c6f432">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="kn">01</span><span lang="es">Impacto</span><span lang="en">Impact</span></div>
+    <h2 class="reveal" data-words><span lang="es">Resultados, no promesas</span><span lang="en">Results, not promises</span></h2>
+    <div class="stats">
+      <div class="card stat s1 holo tilt reveal" tabindex="0"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" pathLength="100"/></svg><span class="tag"><span lang="es">IA</span><span lang="en">AI</span></span><b>+<span class="odo" data-val="80">80</span>%</b><span><span lang="es">del trabajo, hecho con IA y siempre validado</span><span lang="en">of the work, done with AI and always validated</span></span><span class="hint" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M7 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14H7"/><path d="M8 1v14" stroke-dasharray="1.6 1.6"/><path d="M9.5 2h2A1.5 1.5 0 0 1 13 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-2" stroke-dasharray="1.6 1.6"/></svg><em><span lang="es">Contexto</span><span lang="en">Context</span></em></span>
+        <div class="ctx"><small><span lang="es">Cómo</span><span lang="en">How</span></small><span lang="es">La IA prepara, ejecuta, revisa y documenta cada tarea. Yo valido el resultado.</span><span lang="en">AI prepares, executes, reviews and documents every task. I validate the result.</span></div></div>
+      <div class="card stat s2 holo tilt reveal" tabindex="0"><span class="tag"><span lang="es">Calidad</span><span lang="en">Quality</span></span><b>×<span class="odo" data-val="14">14</span></b><span><span lang="es">más controles de calidad automáticos</span><span lang="en">more automatic quality checks</span></span><span class="hint" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M7 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14H7"/><path d="M8 1v14" stroke-dasharray="1.6 1.6"/><path d="M9.5 2h2A1.5 1.5 0 0 1 13 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-2" stroke-dasharray="1.6 1.6"/></svg><em><span lang="es">Contexto</span><span lang="en">Context</span></em></span>
+        <div class="ctx"><small><span lang="es">Cómo</span><span lang="en">How</span></small><span lang="es">Cada cambio se comprueba solo, sin frenar las entregas.</span><span lang="en">Every change is checked automatically, without slowing delivery.</span></div></div>
+      <div class="card stat s3 holo tilt reveal" tabindex="0"><span class="tag"><span lang="es">Incidencias</span><span lang="en">Issues</span></span><b>−<span class="odo" data-val="90">90</span>%</b><span><span lang="es">incidencias de calidad</span><span lang="en">quality issues</span></span><span class="hint" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M7 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14H7"/><path d="M8 1v14" stroke-dasharray="1.6 1.6"/><path d="M9.5 2h2A1.5 1.5 0 0 1 13 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-2" stroke-dasharray="1.6 1.6"/></svg><em><span lang="es">Contexto</span><span lang="en">Context</span></em></span>
+        <div class="ctx"><small><span lang="es">Por qué</span><span lang="en">Why</span></small><span lang="es">Los problemas se detectan antes de llegar al cliente.</span><span lang="en">Problems are caught before they reach the client.</span></div></div>
+      <div class="card stat s4 holo tilt reveal" tabindex="0"><span class="tag"><span lang="es">Entregas</span><span lang="en">Delivery</span></span><b><span class="odo" data-val="3">3</span><small><span lang="es">días</span><span lang="en">days</span></small></b><span><span lang="es">entre versión y versión del producto</span><span lang="en">between product versions</span></span><span class="hint" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M7 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14H7"/><path d="M8 1v14" stroke-dasharray="1.6 1.6"/><path d="M9.5 2h2A1.5 1.5 0 0 1 13 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-2" stroke-dasharray="1.6 1.6"/></svg><em><span lang="es">Contexto</span><span lang="en">Context</span></em></span>
+        <div class="ctx"><small><span lang="es">Qué significa</span><span lang="en">What it means</span></small><span lang="es">El cliente ve avances constantes y sabe qué incluye cada versión.</span><span lang="en">The client sees steady progress and knows what each version includes.</span></div></div>
+      <div class="card stat s5 holo tilt reveal" tabindex="0"><span class="tag"><span lang="es">Alcance</span><span lang="en">Reach</span></span><b><span class="odo" data-val="5">5</span></b><span><span lang="es">países: grupo hospitalario cuyas plataformas lidero</span><span lang="en">countries: hospital group whose platforms I lead</span></span><span class="hint" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M7 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14H7"/><path d="M8 1v14" stroke-dasharray="1.6 1.6"/><path d="M9.5 2h2A1.5 1.5 0 0 1 13 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-2" stroke-dasharray="1.6 1.6"/></svg><em><span lang="es">Contexto</span><span lang="en">Context</span></em></span>
+        <div class="ctx"><small><span lang="es">Qué lidero</span><span lang="en">What I lead</span></small><span lang="es">Plataformas para pacientes y médicos de un grupo hospitalario internacional.</span><span lang="en">Patient and doctor platforms for an international hospital group.</span></div></div>
+      <div class="card stat s6 holo tilt reveal" tabindex="0"><span class="tag"><span lang="es">Comunidad</span><span lang="en">Community</span></span><b>+<span lang="es" class="odo" data-val="2.200">2.200</span><span lang="en" class="odo" data-val="2,200">2,200</span></b><span><span lang="es">seguidores en LinkedIn</span><span lang="en">LinkedIn followers</span></span><span class="hint" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M7 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14H7"/><path d="M8 1v14" stroke-dasharray="1.6 1.6"/><path d="M9.5 2h2A1.5 1.5 0 0 1 13 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-2" stroke-dasharray="1.6 1.6"/></svg><em><span lang="es">Contexto</span><span lang="en">Context</span></em></span>
+        <div class="ctx"><small><span lang="es">Qué comparto</span><span lang="en">What I share</span></small><span lang="es">Cómo aplicar la IA al trabajo del día a día, con ejemplos reales.</span><span lang="en">How to apply AI to everyday work, with real examples.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CÓMO TRABAJO -->
+<section id="metodo" data-tint="#818cf8">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="kn">02</span><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></div>
+    <h2 class="reveal" data-words><span lang="es">Producto de principio a fin</span><span lang="en">Product, end to end</span></h2>
+    <div class="how rot reveal" style="--dur:5s">
+      <div class="how-tabs" role="tablist" aria-label="Pasos">
+        <button class="how-tab" role="tab" id="ht1" aria-controls="hp1"><span class="ico">🤝</span><span class="t"><span lang="es">Entiendo al cliente</span><span lang="en">Understand the client</span></span><span class="bar"><i></i></span></button>
+        <button class="how-tab" role="tab" id="ht2" aria-controls="hp2"><span class="ico">🧭</span><span class="t"><span lang="es">Planifico con el equipo</span><span lang="en">Plan with the team</span></span><span class="bar"><i></i></span></button>
+        <button class="how-tab" role="tab" id="ht3" aria-controls="hp3"><span class="ico">⚡</span><span class="t"><span lang="es">Construyo con IA</span><span lang="en">Build with AI</span></span><span class="bar"><i></i></span></button>
+        <button class="how-tab" role="tab" id="ht4" aria-controls="hp4"><span class="ico">✅</span><span class="t"><span lang="es">Valido y testeo</span><span lang="en">Validate and test</span></span><span class="bar"><i></i></span></button>
+        <button class="how-tab" role="tab" id="ht5" aria-controls="hp5"><span class="ico">🚀</span><span class="t"><span lang="es">Entrego y acompaño</span><span lang="en">Deliver and support</span></span><span class="bar"><i></i></span></button>
+      </div>
+      <div class="how-panels">
+        <div class="card how-panel" role="tabpanel" id="hp1" aria-labelledby="ht1"><span class="n">01 / 05</span><div class="big">🤝</div><h3><span lang="es">Entiendo al cliente</span><span lang="en">Understand the client</span></h3><p><span lang="es">Dirijo las reuniones con cliente y proveedores y convierto sus necesidades en prioridades claras.</span><span lang="en">I run meetings with clients and vendors and turn their needs into clear priorities.</span></p><span class="proof">✓ <span lang="es">Propuestas aprobadas</span><span lang="en">Proposals approved</span></span></div>
+        <div class="card how-panel" role="tabpanel" id="hp2" aria-labelledby="ht2"><span class="n">02 / 05</span><div class="big">🧭</div><h3><span lang="es">Planifico con el equipo</span><span lang="en">Plan with the team</span></h3><p><span lang="es">Cada tarea arranca con plan, análisis de riesgos y plan B.</span><span lang="en">Every task starts with a plan, a risk analysis and a plan B.</span></p><span class="proof">✓ <span lang="es">Menos retrasos y repeticiones</span><span lang="en">Fewer delays and rework</span></span></div>
+        <div class="card how-panel" role="tabpanel" id="hp3" aria-labelledby="ht3"><span class="n">03 / 05</span><div class="big">⚡</div><h3><span lang="es">Construyo con IA</span><span lang="en">Build with AI</span></h3><p><span lang="es">La IA prepara, ejecuta y documenta. Yo reviso y valido cada resultado.</span><span lang="en">AI prepares, executes and documents. I review and validate every result.</span></p><span class="proof">✓ <span lang="es">Todo revisado y validado</span><span lang="en">Everything reviewed and validated</span></span><div class="chips"><span class="chip"><span lang="es">Seguimiento automático</span><span lang="en">Automatic tracking</span></span><span class="chip"><span lang="es">Peticiones del cliente al proyecto</span><span lang="en">Client requests into the project</span></span><span class="chip"><span lang="es">Diseños listos para el equipo</span><span lang="en">Designs ready for the team</span></span></div></div>
+        <div class="card how-panel" role="tabpanel" id="hp4" aria-labelledby="ht4"><span class="n">04 / 05</span><div class="big">✅</div><h3><span lang="es">Valido y testeo</span><span lang="en">Validate and test</span></h3><p><span lang="es">Controles de calidad automáticos en cada cambio, sin frenar el ritmo.</span><span lang="en">Automatic quality checks on every change, without slowing down.</span></p><span class="proof">✓ <span lang="es">Cada cambio comprobado</span><span lang="en">Every change checked</span></span></div>
+        <div class="card how-panel" role="tabpanel" id="hp5" aria-labelledby="ht5"><span class="n">05 / 05</span><div class="big">🚀</div><h3><span lang="es">Entrego y acompaño</span><span lang="en">Deliver and support</span></h3><p><span lang="es">Entregas frecuentes y transparentes, con seguimiento cercano del cliente.</span><span lang="en">Frequent, transparent delivery, with close client follow-up.</span></p><span class="proof">✓ <span lang="es">Cliente siempre informado</span><span lang="en">Client always in the loop</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CASOS -->
+<section id="casos" data-tint="#f472b6">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="kn">03</span><span lang="es">Casos</span><span lang="en">Cases</span></div>
+    <h2 class="reveal" data-words><span lang="es">Del reto al resultado</span><span lang="en">From challenge to result</span></h2>
+    <div class="cases rot reveal" style="--dur:7s">
+      <div class="case-tabs" role="tablist" aria-label="Casos">
+        <button class="case-tab" role="tab" id="ct1" aria-controls="cp1"><b>🤝</b><span class="lb"><span lang="es">Cliente</span><span lang="en">Client</span></span><span class="bar"><i></i></span></button>
+        <button class="case-tab" role="tab" id="ct2" aria-controls="cp2"><b>⏱️</b><span class="lb"><span lang="es">Ahorro</span><span lang="en">Savings</span></span><span class="bar"><i></i></span></button>
+        <button class="case-tab" role="tab" id="ct3" aria-controls="cp3"><b>🚀</b><span class="lb"><span lang="es">Entregas</span><span lang="en">Delivery</span></span><span class="bar"><i></i></span></button>
+        <button class="case-tab" role="tab" id="ct4" aria-controls="cp4"><b>✅</b><span class="lb"><span lang="es">Calidad</span><span lang="en">Quality</span></span><span class="bar"><i></i></span></button>
+      </div>
+      <div class="case-stage">
+        <article class="card case" role="tabpanel" id="cp1" aria-labelledby="ct1"><h3><span lang="es">Proyecto desbloqueado</span><span lang="en">Project unblocked</span></h3><div class="story">
+          <div class="tile" style="--k:0"><small><span lang="es">El reto</span><span lang="en">Challenge</span></small><p><span lang="es">Funciones paradas por un proveedor externo</span><span lang="en">Features stalled by an external vendor</span></p></div><span class="arrow" style="--k:0" aria-hidden="true"></span>
+          <div class="tile" style="--k:1"><small><span lang="es">Lo que hice</span><span lang="en">What I did</span></small><p><span lang="es">Lideré las reuniones con cliente y proveedor</span><span lang="en">Led the meetings with client and vendor</span></p></div><span class="arrow" style="--k:1" aria-hidden="true"></span>
+          <div class="tile res" style="--k:2"><small><span lang="es">Resultado</span><span lang="en">Result</span></small><p><span lang="es">Propuesta aprobada y proyecto en marcha</span><span lang="en">Proposal approved, project moving</span></p></div></div></article>
+        <article class="card case" role="tabpanel" id="cp2" aria-labelledby="ct2"><h3><span lang="es">Menos horas no facturables</span><span lang="en">Fewer non-billable hours</span></h3><div class="story">
+          <div class="tile" style="--k:0"><small><span lang="es">El reto</span><span lang="en">Challenge</span></small><p><span lang="es">Horas perdidas en gestión y retrabajo</span><span lang="en">Hours lost to admin and rework</span></p></div><span class="arrow" style="--k:0" aria-hidden="true"></span>
+          <div class="tile" style="--k:1"><small><span lang="es">Lo que hice</span><span lang="en">What I did</span></small><p><span lang="es">Gestión automatizada con IA y plan B en cada tarea</span><span lang="en">AI-automated management and a plan B for every task</span></p></div><span class="arrow" style="--k:1" aria-hidden="true"></span>
+          <div class="tile res" style="--k:2"><small><span lang="es">Resultado</span><span lang="en">Result</span></small><p><span lang="es">Bloqueos detectados antes de ser retrasos</span><span lang="en">Blockers caught before they become delays</span></p></div></div></article>
+        <article class="card case" role="tabpanel" id="cp3" aria-labelledby="ct3"><h3><span lang="es">Entregas frecuentes</span><span lang="en">Frequent delivery</span></h3><div class="story">
+          <div class="tile" style="--k:0"><small><span lang="es">El reto</span><span lang="en">Challenge</span></small><p><span lang="es">El cliente quería ver avances a menudo</span><span lang="en">The client wanted to see progress often</span></p></div><span class="arrow" style="--k:0" aria-hidden="true"></span>
+          <div class="tile" style="--k:1"><small><span lang="es">Lo que hice</span><span lang="en">What I did</span></small><p><span lang="es">Entregas por fases, con registro automático</span><span lang="en">Phased delivery, automatically tracked</span></p></div><span class="arrow" style="--k:1" aria-hidden="true"></span>
+          <div class="tile res" style="--k:2"><small><span lang="es">Resultado</span><span lang="en">Result</span></small><p><span lang="es">Nueva versión cada 3 días</span><span lang="en">New version every 3 days</span></p></div></div></article>
+        <article class="card case" role="tabpanel" id="cp4" aria-labelledby="ct4"><h3><span lang="es">Calidad sin frenar</span><span lang="en">Quality without slowing down</span></h3><div class="story">
+          <div class="tile" style="--k:0"><small><span lang="es">El reto</span><span lang="en">Challenge</span></small><p><span lang="es">Un producto que cambia sin parar</span><span lang="en">A product that never stops changing</span></p></div><span class="arrow" style="--k:0" aria-hidden="true"></span>
+          <div class="tile" style="--k:1"><small><span lang="es">Lo que hice</span><span lang="en">What I did</span></small><p><span lang="es">Controles de calidad automáticos</span><span lang="en">Automatic quality checks</span></p></div><span class="arrow" style="--k:1" aria-hidden="true"></span>
+          <div class="tile res" style="--k:2"><small><span lang="es">Resultado</span><span lang="en">Result</span></small><p><span lang="es">×14 controles · −90 % incidencias</span><span lang="en">×14 checks · −90% issues</span></p></div></div></article>
+      </div>
+    </div>
+    <div class="mid-cta reveal"><p><span lang="es">¿Un reto parecido?</span><span lang="en">A similar challenge?</span></p><a class="btn primary magnetic shine" href="#contacto"><span lang="es">Hablemos</span><span lang="en">Let's talk</span> →</a></div>
+  </div>
+</section>
+
+<!-- 04 TRAYECTORIA -->
+<section id="trayectoria" data-tint="#67e8f9">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="kn">04</span><span lang="es">Trayectoria</span><span lang="en">Experience</span></div>
+    <h2 class="reveal" data-words><span lang="es">De desarrollar a liderar</span><span lang="en">From building to leading</span></h2>
+    <div class="journey" id="journey">
+      <span class="spark" aria-hidden="true"></span>
+      <div class="stop now">
+        <div class="node">🚀</div>
+        <div class="card role-card holo tilt reveal">
+          <div class="head"><h3><span lang="es">Líder de proyectos</span><span lang="en">Project Lead</span></h3><span class="now-tag"><i></i><span lang="es">Ahora</span><span lang="en">Now</span></span></div>
+          <div class="org">Cloud District · <span lang="es">abr 2025 — hoy · Responsable de cliente, equipo, calidad y entregas</span><span lang="en">Apr 2025 — now · Owning client, team, quality and delivery</span></div>
+          <ul class="wins">
+            <li><span>🏥</span><span><span lang="es">Plataformas de pacientes y médicos de un <strong>grupo hospitalario en 5 países</strong></span><span lang="en">Patient & doctor platforms for a <strong>hospital group in 5 countries</strong></span></span></li>
+            <li><span>🤝</span><span><span lang="es">Reuniones con cliente y proveedores: <strong>propuestas aprobadas</strong> y proyectos desbloqueados</span><span lang="en">Client and vendor meetings: <strong>proposals approved</strong> and projects unblocked</span></span></li>
+            <li><span>👥</span><span><span lang="es"><strong>Lidero al equipo</strong>: planificación, revisión y estándares comunes</span><span lang="en"><strong>I lead the team</strong>: planning, reviews and shared standards</span></span></li>
+            <li><span>⏱️</span><span><span lang="es"><strong>Menos horas no facturables</strong>: gestión con IA y riesgos anticipados</span><span lang="en"><strong>Fewer non-billable hours</strong>: AI-driven management and early risk control</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="promo reveal">↑ <span lang="es">Paso a liderar proyectos · abr 2025</span><span lang="en">Step up to leading projects · Apr 2025</span></div>
+      <div class="stop">
+        <div class="node">🧩</div>
+        <div class="card role-card holo tilt reveal">
+          <div class="head"><h3><span lang="es">Desarrollador</span><span lang="en">Developer</span></h3></div>
+          <div class="org">Cloud District · <span lang="es">sept 2022 — abr 2025 · Construcción de producto para clientes</span><span lang="en">Sep 2022 — Apr 2025 · Building product for clients</span></div>
+          <ul class="wins">
+            <li><span>💳</span><span><span lang="es">Funciones clave de las apps: <strong>pagos, notificaciones, analítica</strong> y acceso seguro</span><span lang="en">Key app features: <strong>payments, notifications, analytics</strong> and secure access</span></span></li>
+            <li><span>🛡️</span><span><span lang="es"><strong>Menos errores en producción</strong>, coordinado con el resto del equipo</span><span lang="en"><strong>Fewer production errors</strong>, in sync with the rest of the team</span></span></li>
+            <li><span>⚡</span><span><span lang="es"><strong>Apps más rápidas</strong> y lanzamientos automatizados</span><span lang="en"><strong>Faster apps</strong> and automated releases</span></span></li>
+            <li><span>📅</span><span><span lang="es"><strong>Planificación y estimaciones</strong> para entregar a tiempo</span><span lang="en"><strong>Planning and estimates</strong> to deliver on time</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PUBLICACIONES -->
+<section id="publicaciones" data-tint="#818cf8">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="kn">05</span><span lang="es">Comparto lo que aprendo</span><span lang="en">I share what I learn</span></div>
+    <h2 class="reveal" data-words><span lang="es">Publicaciones</span><span lang="en">Posts</span></h2>
+    <p class="sub reveal"><span lang="es">IA aplicada al trabajo, para +2.200 seguidores en LinkedIn.</span><span lang="en">AI applied to work, for 2,200+ LinkedIn followers.</span></p>
+    <div class="posts">
+      <a class="card post holo tilt reveal" href="https://www.linkedin.com/in/franciscofernandezpino/recent-activity/all/" target="_blank" rel="noopener">
+        <div class="thumb"><span lang="es">Así uso <em>Claude Code</em><br>de principio a fin</span><span lang="en">How I use <em>Claude Code</em><br>end to end</span></div>
+        <div class="meta"><span><span lang="es">IA en un proyecto real</span><span lang="en">AI on a real project</span></span><span class="more"><span lang="es">Leer</span><span lang="en">Read</span> →</span></div>
+      </a>
+      <a class="card post holo tilt reveal" href="https://www.linkedin.com/in/franciscofernandezpino/recent-activity/all/" target="_blank" rel="noopener">
+        <div class="thumb"><span lang="es">Git da menos miedo<br>cuando <em>Claude</em> te ayuda</span><span lang="en">Git is less scary<br>when <em>Claude</em> helps</span></div>
+        <div class="meta"><span><span lang="es">IA en el equipo</span><span lang="en">AI in the team</span></span><span class="more"><span lang="es">Leer</span><span lang="en">Read</span> →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span lang="es">Producto</span><span lang="en">Product</span><span lang="es">Clientes</span><span lang="en">Clients</span><span lang="es">Liderazgo</span><span lang="en">Leadership</span><span>IA</span><span lang="es">Automatización</span><span lang="en">Automation</span><span lang="es">Calidad</span><span lang="en">Quality</span><span lang="es">Entregas</span><span lang="en">Delivery</span><span lang="es">Equipos</span><span lang="en">Teams</span>
+  <span lang="es">Producto</span><span lang="en">Product</span><span lang="es">Clientes</span><span lang="en">Clients</span><span lang="es">Liderazgo</span><span lang="en">Leadership</span><span>IA</span><span lang="es">Automatización</span><span lang="en">Automation</span><span lang="es">Calidad</span><span lang="en">Quality</span><span lang="es">Entregas</span><span lang="en">Delivery</span><span lang="es">Equipos</span><span lang="en">Teams</span>
+</div></div>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact" data-tint="#c6f432">
+  <div class="wrap">
+    <div class="box reveal">
+      <div class="box-shader" id="shader2" aria-hidden="true"></div>
+      <h2 data-words><span lang="es">¿Hablamos?</span><span lang="en">Let's talk</span></h2>
+      <p class="sub"><span lang="es">Producto, equipos e IA. Escríbeme cuando quieras.</span><span lang="en">Product, teams and AI. Get in touch anytime.</span></p>
+      <div class="cta">
+        <a class="btn primary magnetic shine" id="mailBtn" href="mailto:franciscomanuelfernandezpino@gmail.com">✉️ <span lang="es">Escríbeme</span><span lang="en">Email me</span></a>
+        <a class="btn ghost magnetic" href="https://www.linkedin.com/in/franciscofernandezpino/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <button class="mail" id="copyMail" title="Copiar / Copy">franciscomanuelfernandezpino@gmail.com</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="mcta shine" id="mcta" href="#contacto"><span lang="es">Hablemos</span><span lang="en">Let's talk</span> →</a>
+<footer>© <span id="year"></span> Fran Fernández Pino · Córdoba, España</footer>
+
+<script>
+const html = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const finePointer = matchMedia('(pointer:fine)').matches;
+
+/* ---------- Nombre letra a letra (agrupado por palabra) ---------- */
+let ci = 0;
+document.querySelectorAll('[data-split]').forEach(el => {
+  el.innerHTML = el.textContent.split(' ').map(w => `<span class="word">${[...w].map(ch => `<span class="char" style="--i:${ci++}" aria-hidden="true">${ch}</span>`).join('')}</span>`).join(' ');
+});
+
+/* ---------- Titulares palabra a palabra ---------- */
+document.querySelectorAll('[data-words] > span').forEach(sp => {
+  sp.innerHTML = sp.textContent.split(' ').map((w, i) => `<span class="hw"><span style="--i:${i}">${w}</span></span>`).join(' ');
+});
+
+/* ---------- Odómetro: cada dígito es una columna 0-9 ---------- */
+document.querySelectorAll('.odo').forEach(el => {
+  let k = 0;
+  el.innerHTML = `<span class="sr">${el.dataset.val}</span>` + [...el.dataset.val].map(ch => /\d/.test(ch)
+    ? `<span class="dg" aria-hidden="true"><span class="w0">${ch}</span><span class="col" style="--d:${ch};--k:${k++}">${'0123456789'.split('').map(n => `<span>${n}</span>`).join('')}</span></span>`
+    : `<span aria-hidden="true">${ch}</span>`).join('');
+});
+
+/* ---------- Manifiesto: cada palabra en su span (las <em> son palabras clave) ---------- */
+document.querySelectorAll('[data-mani] > span').forEach(sp => {
+  sp.innerHTML = [...sp.childNodes].map(n => n.textContent.split(/(\s+)/).map(w => w.trim() ? `<span class="w${n.nodeType === 1 ? ' k' : ''}">${w}</span>` : w).join('')).join('');
+});
+const maniWords = [...document.querySelectorAll('.mani .w')];
+
+/* ---------- Intro (una vez por sesión) ---------- */
+const loader = document.getElementById('loader');
+function startPage(){ document.body.classList.remove('loading'); document.body.classList.add('ready'); }
+if (reduced || sessionStorage.getItem('intro')) { loader.remove(); startPage(); }
+else {
+  sessionStorage.setItem('intro', '1');
+  const bar = document.getElementById('ldBar'), num = document.getElementById('ldNum'), t0 = performance.now(), D = 1300;
+  (function tick(t){
+    const p = Math.min((t - t0) / D, 1), e = 1 - Math.pow(1 - p, 3);
+    bar.style.width = e * 100 + '%'; num.textContent = Math.round(e * 100) + '%';
+    if (p < 1) return requestAnimationFrame(tick);
+    loader.classList.add('done'); setTimeout(startPage, 250); setTimeout(() => loader.remove(), 1000);
+  })(t0);
+}
+
+/* ---------- Idioma (con fundido nativo si el navegador lo soporta) ---------- */
+const langBtn = document.getElementById('langBtn');
+function setLang(l){ html.dataset.lang = l; html.lang = l; langBtn.textContent = l === 'es' ? 'EN' : 'ES'; localStorage.setItem('lang', l); startTyping(); pills.forEach(f => f()); onScroll(); }
+langBtn.onclick = () => {
+  const next = html.dataset.lang === 'es' ? 'en' : 'es';
+  document.startViewTransition && !reduced ? document.startViewTransition(() => setLang(next)) : setLang(next);
+};
+
+/* ---------- Rol rotativo ---------- */
+const roles = { es: ['Líder de proyectos', 'Visión de producto', 'Relación con cliente', 'Equipos e IA'], en: ['Project Lead', 'Product mindset', 'Client relationships', 'Teams & AI'] };
+const typed = document.getElementById('typed'); let typeTimer;
+function startTyping(){
+  clearTimeout(typeTimer);
+  const list = roles[html.dataset.lang];
+  if (reduced) { typed.textContent = list.slice(0, 2).join(' · '); return; }
+  let i = 0, c = 0, del = false;
+  (function tick(){
+    const w = list[i]; typed.textContent = w.slice(0, c);
+    if (!del && c === w.length) { del = true; typeTimer = setTimeout(tick, 1800); return; }
+    if (del && c === 0) { del = false; i = (i + 1) % list.length; }
+    c += del ? -1 : 1; typeTimer = setTimeout(tick, del ? 35 : 70);
+  })();
+}
+
+/* ---------- Revelado al entrar en pantalla (activa odómetro, anillo y titulares por CSS) ---------- */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+document.querySelectorAll('h2.reveal').forEach(el => el.style.transitionDelay = '0ms');
+
+/* ---------- Tarjetas de cifra: girar con toque (en ratón basta con pasar por encima) ---------- */
+document.querySelectorAll('.stat').forEach(s => {
+  s.addEventListener('click', () => s.classList.toggle('flip'));
+  s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.classList.toggle('flip'); } });
+});
+
+/* ---------- Rotador: stepper «Cómo trabajo» y carrusel de casos ----------
+   Avanza cuando termina la barra de progreso (animationend), así la pausa es CSS pura.
+   Con movimiento reducido la barra no se anima y solo se cambia con clic/teclado/dedo. */
+const pills = [];
+function rotator(root){
+  const list = root.querySelector('[role=tablist]'), tabs = [...list.querySelectorAll('[role=tab]')], panels = [...root.querySelectorAll('[role=tabpanel]')];
+  const pill = document.createElement('span'); pill.className = 'pill'; pill.setAttribute('aria-hidden', 'true'); list.append(pill);
+  let cur = 0;
+  const movePill = () => { const t = tabs[cur]; pill.style.transform = `translate(${t.offsetLeft}px,${t.offsetTop}px)`; pill.style.width = t.offsetWidth + 'px'; pill.style.height = t.offsetHeight + 'px'; };
+  pills.push(movePill);
+  function go(n, focus){
+    cur = (n + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => { const on = k === cur; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    panels.forEach((p, k) => {
+      p.classList.toggle('on', k === cur); p.inert = k !== cur;
+      p.style.setProperty('--x', k < cur ? '-80px' : '80px'); p.style.setProperty('--ry', k < cur ? '12deg' : '-12deg');
+    });
+    movePill();
+    if (focus) tabs[cur].focus();
+  }
+  tabs.forEach((t, k) => { t.onclick = () => go(k); t.querySelector('.bar i').addEventListener('animationend', () => go(cur + 1)); });
+  list.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); go(cur + d, true); }
+  });
+  let x0 = null;
+  let y0 = 0;
+  root.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  new IntersectionObserver(([e]) => root.classList.toggle('run', e.isIntersecting), { threshold: .35 }).observe(root);
+  go(0);
+}
+document.querySelectorAll('.rot').forEach(rotator);
+document.fonts?.ready.then(() => pills.forEach(f => f()));
+document.addEventListener('visibilitychange', () => html.classList.toggle('tab-hidden', document.hidden));
+
+/* ---------- Nav activo + tinte de fondo por sección ---------- */
+const navLinks = [...document.querySelectorAll('nav a')];
+const nio = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+  if (e.target.dataset.tint) html.style.setProperty('--tint', e.target.dataset.tint);
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => nio.observe(s));
+
+/* ---------- Scroll: progreso, nav, foto, flotantes, manifiesto, trayectoria, barra móvil ---------- */
+const nav = document.querySelector('nav'), prog = document.getElementById('progress'), journey = document.getElementById('journey'),
+      nodes = [...journey.querySelectorAll('.node')], mcta = document.getElementById('mcta'), contact = document.getElementById('contacto'),
+      sceneInner = document.querySelector('.scene-inner'), floats = [...document.querySelectorAll('.fl')];
+const clamp = v => Math.max(0, Math.min(1, v));
+let sraf, lastY = scrollY;
+function onScroll(){
+  const H = innerHeight, y = scrollY;
+  prog.style.transform = `scaleX(${y / (html.scrollHeight - H)})`;
+  // nav: se esconde al bajar y vuelve al subir
+  if (Math.abs(y - lastY) > 6) { nav.classList.toggle('hide', y > lastY && y > H * .6); lastY = y; }
+  // hero: la foto se encoge y las tarjetas flotantes se separan a distintas velocidades
+  if (!reduced && y < H * 1.2) {
+    const h = clamp(y / H);
+    sceneInner.style.scale = 1 - h * .14; sceneInner.style.translate = `0 ${h * 40}px`;
+    if (innerWidth > 900) floats.forEach(f => f.style.transform = `translateZ(${f.dataset.z}px) translateY(${-y * f.dataset.v}px)`);
+  }
+  // manifiesto: se ilumina según avanza
+  const lang = html.dataset.lang, words = maniWords.filter(w => w.parentElement.lang === lang);
+  const r = words[0]?.closest('.mani').getBoundingClientRect();
+  const pm = reduced ? 1 : r ? clamp((H * .85 - r.top) / (r.height + H * .35)) : 0;
+  words.forEach((w, i) => w.classList.toggle('lit', i < pm * words.length + .5));
+  // trayectoria: la línea crece con el scroll, con una chispa en el frente
+  const jr = journey.getBoundingClientRect(), mark = H * .6, p = reduced ? 1 : clamp((mark - jr.top - 30) / (jr.height - 90));
+  journey.style.setProperty('--p', p); journey.style.setProperty('--sp', p > 0 && p < 1 ? 1 : 0);
+  nodes.forEach(n => n.classList.toggle('lit', reduced || n.getBoundingClientRect().top < mark));
+  // barra «Hablemos» en móvil
+  mcta.classList.toggle('show', y > H * .8 && contact.getBoundingClientRect().top > H);
+}
+addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(() => { sraf = null; onScroll(); }); }, { passive: true });
+addEventListener('resize', () => { pills.forEach(f => f()); onScroll(); });
+
+/* ---------- Ratón: halo, parallax, borde de luz, tilt, botones magnéticos ---------- */
+if (finePointer) {
+  const glow = document.getElementById('glow'), scene = document.getElementById('scene');
+  let mx = 0, my = 0, raf;
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (!raf) raf = requestAnimationFrame(() => {
+      raf = null;
+      glow.style.left = mx + 'px'; glow.style.top = my + 'px';
+      if (!reduced && scrollY < innerHeight) {
+        const x = mx / innerWidth - .5, y = my / innerHeight - .5;
+        scene.style.setProperty('--ry', x * 18 + 'deg'); scene.style.setProperty('--rx', -y * 14 + 'deg');
+      }
+    });
+  });
+  // El brillo y la inclinación los provoca el usuario: se mantienen también con movimiento reducido
+  document.querySelectorAll('.card').forEach(c => {
+    const tilt = c.classList.contains('tilt');
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (tilt) c.style.transform = `perspective(1000px) rotateY(${(x - .5) * 8}deg) rotateX(${(.5 - y) * 8}deg) translateZ(0)`;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      c.style.setProperty('--hx', x * 100 + '%'); c.style.setProperty('--hy', y * 100 + '%');
+    });
+    if (tilt) c.addEventListener('pointerleave', () => c.style.transform = '');
+  });
+  if (!reduced) document.querySelectorAll('.magnetic').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener('pointerleave', () => b.style.transform = '');
+  });
+}
+
+/* ---------- Confeti, copiar email y aviso ---------- */
+function confetti(el){
+  if (reduced) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, colors = ['#c6f432', '#e5ff8a', '#0b0b0d', '#fafafa'];
+  for (let i = 0; i < 26; i++) {
+    const c = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+    c.className = 'confetti';
+    c.style.cssText = `left:${cx}px;top:${cy}px;background:${colors[i % 4]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 40}px;--r:${Math.random() * 720 - 360}deg`;
+    document.body.append(c); setTimeout(() => c.remove(), 1200);
+  }
+}
+const toast = document.getElementById('toast'); let toastT;
+function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 1800); }
+document.getElementById('copyMail').onclick = async e => {
+  const b = e.currentTarget, txt = b.textContent;
+  try { await navigator.clipboard.writeText(txt); confetti(b); showToast(html.dataset.lang === 'es' ? 'Email copiado ✓' : 'Email copied ✓'); }
+  catch { location.href = 'mailto:' + txt; }
+};
+document.getElementById('mailBtn').addEventListener('click', e => confetti(e.currentTarget));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+setLang(localStorage.getItem('lang') || (navigator.language.startsWith('es') ? 'es' : 'en'));
+</script>
+
+<!-- Fondos con Paper Shaders (hero y contacto). Si fallan, quedan los degradados CSS -->
+<script type="module">
+const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const base = { u_grainMixer: 0, u_fit: 1, u_scale: 1, u_rotation: 0, u_originX: .5, u_originY: .5, u_offsetX: 0, u_offsetY: 0, u_worldWidth: 0, u_worldHeight: 0 };
+try {
+  // ponytail: versión fijada; la librería es 0.0.x y puede romper entre versiones
+  const { ShaderMount, meshGradientFragmentShader, getShaderColorFromString } = await import('https://esm.sh/@paper-design/shaders@0.0.84');
+  const mount = (el, colors, extra, speed) => new ShaderMount(el, meshGradientFragmentShader,
+    { ...base, ...extra, u_colors: colors.map(getShaderColorFromString), u_colorsCount: colors.length }, undefined, reduced ? 0 : speed);
+  mount(document.getElementById('shader'), ['#0b0b0d', '#2a3a0a', '#1e1b4b', '#0b0b0d', '#3b1d3a'], { u_distortion: .85, u_swirl: .5, u_grainOverlay: .12 }, .3);
+  // Contacto: solo se anima mientras está en pantalla
+  const el2 = document.getElementById('shader2');
+  const m2 = mount(el2, ['#c6f432', '#e5ff8a', '#a3d10f', '#d9f99d'], { u_distortion: .7, u_swirl: .6, u_grainOverlay: 0 }, 0);
+  if (!reduced) new IntersectionObserver(([e]) => m2.setSpeed?.(e.isIntersecting ? .4 : 0)).observe(el2);
+} catch (e) { console.warn('Shader no disponible, usando degradado CSS', e); document.querySelectorAll('#shader,#shader2').forEach(el => el.hidden = true); }
+</script>
+</body>
+</html>
